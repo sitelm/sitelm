@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  widget:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: widget/package-lock.json
+      - run: cd widget && npm ci --no-audit --no-fund && npm run build
+      - name: Enforce <25KB gzipped widget budget
+        run: |
+          SIZE=$(gzip -c widget/dist/widget.js | wc -c | tr -d ' ')
+          echo "widget.js gzipped: ${SIZE} bytes"
+          test "$SIZE" -le 25600
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: cd web && npm ci --no-audit --no-fund && npm run build
+
+  go:
+    runs-on: ubuntu-latest
+    needs: [widget, web]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go vet ./...
+      - run: go test -v ./...
+      - run: go build -o ./sitelm ./cmd/sitelm

@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-canvas: var(--sitelm-canvas);
+  --color-surface: var(--sitelm-surface);
+  --color-subtle: var(--sitelm-subtle);
+  --color-elevated: var(--sitelm-elevated);
+  --color-sidebar: var(--sitelm-sidebar);
+  --color-code: var(--sitelm-code);
+  --color-border: var(--sitelm-border);
+  --color-border-subtle: var(--sitelm-border-subtle);
+  --color-border-strong: var(--sitelm-border-strong);
+  --color-fg: var(--sitelm-fg);
+  --color-fg-secondary: var(--sitelm-fg-secondary);
+  --color-fg-muted: var(--sitelm-fg-muted);
+  --color-accent: var(--sitelm-accent);
+  --color-accent-text: var(--sitelm-accent-text);
+  --color-accent-soft: var(--sitelm-accent-soft);
+  --color-accent-border: var(--sitelm-accent-border);
+  --color-ok: var(--sitelm-ok);
+  --color-ok-bg: var(--sitelm-ok-bg);
+  --color-warn: var(--sitelm-warn);
+  --color-warn-bg: var(--sitelm-warn-bg);
+  --color-danger: var(--sitelm-danger);
+  --color-danger-bg: var(--sitelm-danger-bg);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Menlo", "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --sitelm-canvas: #F8FAFC;
+  --sitelm-surface: #FFFFFF;
+  --sitelm-subtle: #EEF2F6;
+  --sitelm-elevated: #FFFFFF;
+  --sitelm-sidebar: #F1F5F9;
+  --sitelm-code: #0F172A;
+  --sitelm-border: #D8E0EA;
+  --sitelm-border-subtle: #E2E8F0;
+  --sitelm-border-strong: #B8C4D4;
+  --sitelm-fg: #0F172A;
+  --sitelm-fg-secondary: #475569;
+  --sitelm-fg-muted: #64748B;
+  --sitelm-accent: #1D4ED8;
+  --sitelm-accent-text: #1D4ED8;
+  --sitelm-accent-soft: #EBF2FF;
+  --sitelm-accent-border: #BFDBFE;
+  --sitelm-ok: #0F766E;
+  --sitelm-ok-bg: #E6F7F5;
+  --sitelm-warn: #B45309;
+  --sitelm-warn-bg: #FEF3C7;
+  --sitelm-danger: #B91C1C;
+  --sitelm-danger-bg: #FEE2E2;
+}
+
+.dark {
+  --sitelm-canvas: #0F141B;
+  --sitelm-surface: #161D27;
+  --sitelm-subtle: #1E2734;
+  --sitelm-elevated: #212B3A;
+  --sitelm-sidebar: #121821;
+  --sitelm-code: #0B1017;
+  --sitelm-border: #283546;
+  --sitelm-border-subtle: #1F2A38;
+  --sitelm-border-strong: #3B4D64;
+  --sitelm-fg: #F1F5F9;
+  --sitelm-fg-secondary: #B0C0D4;
+  --sitelm-fg-muted: #8CA0B8;
+  --sitelm-accent: #2563EB;
+  --sitelm-accent-text: #60A5FA;
+  --sitelm-accent-soft: #172540;
+  --sitelm-accent-border: #2C4A7C;
+  --sitelm-ok: #2DD4BF;
+  --sitelm-ok-bg: #123434;
+  --sitelm-warn: #FBBF24;
+  --sitelm-warn-bg: #382A12;
+  --sitelm-danger: #F87171;
+  --sitelm-danger-bg: #3B181E;
+}
+
+@layer base {
+  body {
+    background-color: var(--sitelm-canvas);
+    color: var(--sitelm-fg);
+    font-family: var(--font-sans);
+  }
+  button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 2px solid var(--sitelm-accent);
+    outline-offset: 1px;
+  }
+}
+
+.tnum { font-variant-numeric: tabular-nums; }

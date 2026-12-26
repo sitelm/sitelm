@@ -1,0 +1,57 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sitelm}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sitelm}
+      POSTGRES_DB: ${POSTGRES_DB:-sitelm}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-sitelm} -d $${POSTGRES_DB:-sitelm}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  sitelm:
+    build: .
+    image: ghcr.io/sitelm/sitelm:latest
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      PORT: "8080"
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      DATABASE_URL: postgres://${POSTGRES_USER:-sitelm}:${POSTGRES_PASSWORD:-sitelm}@postgres:5432/${POSTGRES_DB:-sitelm}?sslmode=disable
+      SITELM_SECRET_KEY: ${SITELM_SECRET_KEY:?Set SITELM_SECRET_KEY (e.g. openssl rand -hex 32)}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz || exit 1"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+  # Optional local LLM via: docker compose --profile ollama up -d
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+
+  # Optional JS-rendering browser sidecar via: docker compose --profile browser up -d
+  browser:
+    image: ghcr.io/browserless/chromium:latest
+    profiles: ["browser"]
+    restart: unless-stopped
+    environment:
+      TIMEOUT: "60000"
+
+volumes:
+  pgdata:
+  ollama_data:
