@@ -1,10 +1,36 @@
 # <img src="web/public/logo.svg" width="32" height="32" align="top" alt="SiteLM logo" /> SiteLM
 
+[![CI](https://github.com/sitelm/sitelm/actions/workflows/ci.yml/badge.svg)](https://github.com/sitelm/sitelm/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/sitelm/sitelm)](https://github.com/sitelm/sitelm/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Widget](https://img.shields.io/badge/widget-10.5%20KB%20gzipped-0F766E)
+[![SiteLM Cloud](https://img.shields.io/badge/Managed%20Cloud-14--day%20free%20trial-1D4ED8)](https://sitelm.com)
+
 **Open-source, self-hosted alternative to SiteGPT and CustomGPT.ai.**
 
 Deploy a grounded AI support chatbot over your docs, sitemaps, `llms.txt`, PDFs, and Markdown files in under 3 minutes — inside a single Go binary backed by PostgreSQL + `pgvector`. Zero mandatory Redis, Qdrant, or MinIO sidecars.
 
 > **Want zero-maintenance hosting, dynamic React/Next.js crawling, or a 25-client white-label Agency portal?** Start a 14-day free trial on **[SiteLM Cloud (sitelm.com)](https://sitelm.com)** — no credit card required.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/overview-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/overview-light.png" />
+    <img alt="SiteLM Dashboard Overview" src="docs/screenshots/overview-light.png" width="100%" />
+  </picture>
+</p>
+
+## Product Tour
+
+| Answer Tester & Source Match % | Live Human Takeover Inbox |
+| :---: | :---: |
+| <img src="docs/screenshots/answer-tester.png" alt="SiteLM Answer Tester with matched source citations" width="100%" /> | <img src="docs/screenshots/live-inbox.png" alt="SiteLM Live Inbox with escalated thread and human handoff" width="100%" /> |
+| Test prompts against indexed docs and inspect exact section citations, latency, and meaning/keyword match scores. | Watch conversations stream live, review AI context and confidence, and step in seamlessly with one click. |
+
+| 1:1 Appearance & 10 KB Isolated Widget | Accuracy Evals: Cloud LLMs vs Local Ollama (`$0`) |
+| :---: | :---: |
+| <img src="docs/screenshots/appearance-widget.png" alt="SiteLM Appearance editor synced 1:1 with live floating chat widget" width="100%" /> | <img src="docs/screenshots/model-evals.png" alt="SiteLM Accuracy Evals comparing GPT-4.1-mini against local Ollama" width="100%" /> |
+| Customize brand color, starter prompts, handoff, and free white-labeling — synced 1:1 across hosted chat, inline embeds, and `/widget.js`. | Benchmark pass rate, citation accuracy, latency, and cost before switching models or prompts. |
 
 ## Why SiteLM?
 
@@ -65,6 +91,20 @@ Inline docs assistant:
 ```
 
 Every setting in **Appearance** (`/bots/:id/appearance`) stays in 1:1 sync across the hosted chat (`/chat/:slug`), inline embed, and floating widget.
+
+## Managed SiteLM Cloud & White-Label Agency Portals
+
+Prefer not to manage Docker servers, PostgreSQL upgrades, dynamic React/Next.js crawlers, or multi-client SSL domains?
+
+<p align="center">
+  <a href="https://sitelm.com">
+    <img alt="SiteLM Cloud — Turn your docs into a cited AI support agent" src="docs/screenshots/sitelm-cloud.png" width="100%" />
+  </a>
+</p>
+
+- **[SiteLM Cloud (sitelm.com)](https://sitelm.com)** — 14-day free trial (no credit card), flat pricing from `$29/mo`, free white-labeling, and `$0` markup with your own OpenAI, Anthropic, or Gemini key.
+- **[Agency Client Portals (sitelm.com/agencies)](https://sitelm.com/agencies)** — Host up to 25 isolated client chatbots with your own branded client login portal at `chat.youragency.com` for `$99/mo`.
+- **[15-Second Live URL Preview (sitelm.com/try)](https://sitelm.com/try)** — Paste any docs URL to preview a cited SiteLM agent immediately with no signup.
 
 ## Architecture
 

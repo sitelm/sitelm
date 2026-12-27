@@ -150,10 +150,10 @@ func seedDemo(ctx context.Context, pool *pgxpool.Pool, cfg *config.Config) error
 		code                 int
 		inc                  bool
 	}{
-		{"https://docs.sitelm.com/networking/custom-domains", "Custom Domains", "modified", "Add a CNAME record pointing to cname.sitelm.com, then verify the domain in Project Settings. Automatic TLS certificates provision within 90 seconds via ACME HTTP-01 once DNS resolves directly.", 200, true},
-		{"https://docs.sitelm.com/networking/tls", "TLS Provisioning", "modified", "Automatic TLS certificates are issued via Let's Encrypt ACME HTTP-01 as soon as your CNAME resolves. If Cloudflare proxy (orange cloud) is enabled, temporarily switch to DNS-only during initial provisioning so ACME can reach cname.sitelm.com.", 200, true},
+		{"https://docs.sitelm.com/networking/custom-domains", "Custom Domains", "modified", "Add a CNAME record pointing to cname.sitelm.com, then verify the domain in Project Settings. Automatic SSL certificates provision within 90 seconds once DNS resolves directly.", 200, true},
+		{"https://docs.sitelm.com/networking/tls", "TLS Provisioning", "modified", "Automatic SSL certificates are issued as soon as your CNAME resolves. If Cloudflare proxy (orange cloud) is enabled, temporarily switch to DNS-only during initial SSL verification so DNS reaches cname.sitelm.com.", 200, true},
 		{"https://docs.sitelm.com/api/rate-limits", "API Rate Limits", "unchanged", "Every API response includes X-RateLimit-Limit and X-RateLimit-Remaining headers. Exceeding the bucket returns HTTP 429 with Retry-After in seconds. Set requests_per_minute when issuing scoped keys via POST /v1/keys.", 200, true},
-		{"https://docs.sitelm.com/api/keys", "POST /v1/keys Reference", "unchanged", "Pass optional requests_per_minute (default 120) when issuing a scoped key. Keys start with slm_live_ and are stored strictly as SHA-256 hashes. Rotate keys anytime without dropping active streams.", 200, true},
+		{"https://docs.sitelm.com/api/keys", "POST /v1/keys Reference", "unchanged", "Pass optional requests_per_minute (default 120) when issuing a scoped key. Keys start with slm_live_ and are stored strictly as encrypted key fingerprints. Rotate keys anytime without dropping active streams.", 200, true},
 		{"https://docs.sitelm.com/api/webhooks", "Webhooks & HMAC Signing", "new", "Open Actions & channels, select your webhook endpoint, and click Roll secret. Both previous and new HMAC-SHA256 signing secrets remain valid for 24 hours. Verify the X-SiteLM-Signature header on every delivery.", 200, true},
 		{"https://docs.sitelm.com/security/sso-saml", "SAML 2.0 SSO", "new", "SAML 2.0 SSO with Okta, Entra ID, and Google Workspace is supported on Business and Self-Hosted Enterprise deployments. Configure ACS URL and IdP Metadata XML in Workspace Settings.", 200, true},
 		{"https://docs.sitelm.com/legacy/v1-auth", "Legacy v1 Auth", "excluded", "Deprecated basic auth tokens are disabled for new workspaces.", 200, false},
@@ -175,7 +175,7 @@ func seedDemo(ctx context.Context, pool *pgxpool.Pool, cfg *config.Config) error
 		q, a string
 		hits int
 	}{
-		{"Does SiteLM Cloud include free TLS certificates?", "Yes. Automatic ACME HTTP-01 TLS certificates provision within 90 seconds on all custom domains once DNS points to cname.sitelm.com.", 84},
+		{"Does SiteLM Cloud include free TLS certificates?", "Yes. Automatic SSL certificates provision within 90 seconds on all custom domains once DNS points to cname.sitelm.com.", 84},
 		{"How do I run embeddings locally without sending data to OpenAI?", "Connect Ollama with nomic-embed-text (768d) under Workspace AI providers and select it per chatbot.", 63},
 		{"How do I rotate a PostgreSQL read-replica password?", "Create a secondary role in Database Settings, update your connection pooler URL, verify traffic, then revoke the previous role.", 41},
 		{"Which regions support low-latency worker nodes?", "Workers run in Frankfurt (eu-central-1), Virginia (us-east-1), Singapore (ap-southeast-1), and Tokyo (ap-northeast-1).", 37},
@@ -196,7 +196,7 @@ func seedDemo(ctx context.Context, pool *pgxpool.Pool, cfg *config.Config) error
 		{"number": 1, "title": "TLS Provisioning", "url": "https://docs.sitelm.com/networking/tls", "kind": "chunk"},
 		{"number": 2, "title": "Custom Domains", "url": "https://docs.sitelm.com/networking/custom-domains", "kind": "chunk"},
 	})
-	_, _ = pool.Exec(ctx, `INSERT INTO messages (conversation_id, chatbot_id, role, content, citations, feedback, prompt_tokens, completion_tokens, latency_ms, cost_usd, provider_name, model_name, created_at) VALUES ($1, $2, 'assistant', 'If Cloudflare proxy (orange cloud) is enabled on your CNAME, ACME HTTP-01 verification cannot reach cname.sitelm.com directly. Switch the record to DNS-only during initial provisioning.', $3, 'up', 1240, 210, 340, 0.0008, 'openai', 'gpt-4.1-mini', now() - interval '9 minutes')`, convEscID, botID, c1)
+	_, _ = pool.Exec(ctx, `INSERT INTO messages (conversation_id, chatbot_id, role, content, citations, feedback, prompt_tokens, completion_tokens, latency_ms, cost_usd, provider_name, model_name, created_at) VALUES ($1, $2, 'assistant', 'If Cloudflare proxy (orange cloud) is enabled on your CNAME, domain verification cannot reach cname.sitelm.com directly. Temporarily switch the record to DNS-only during initial SSL verification.', $3, 'up', 1240, 210, 340, 0.0008, 'openai', 'gpt-4.1-mini', now() - interval '9 minutes')`, convEscID, botID, c1)
 	_, _ = pool.Exec(ctx, `INSERT INTO messages (conversation_id, chatbot_id, role, content, created_at) VALUES ($1, $2, 'user', 'DNS-only is already set, could someone inspect our account certificate queue?', now() - interval '2 minutes')`, convEscID, botID)
 
 	_ = pool.QueryRow(ctx, `
